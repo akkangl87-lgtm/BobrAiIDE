@@ -1,57 +1,53 @@
 {
-  "name": "BobrIDE",
+  "name": "bobr-ide",
   "version": "1.0.0",
+  "description": "Local AI-powered IDE with Ollama integration",
   "main": "electron/main.js",
   "scripts": {
-    "dev": "vite",
+    "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "electron:build": "vite build && electron-builder",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": ["ide", "ai", "ollama", "code-editor", "electron", "react"],
-  "author": "BobrIDE Team",
-  "license": "MIT",
-  "description": "Local AI-powered IDE with Ollama integration",
-  "devDependencies": {
-    "@vitejs/plugin-react": "^6.1.1",
-    "concurrently": "^9.2.4",
-    "electron": "^41.7.1",
-    "electron-builder": "^26.15.3",
-    "vite": "^8.2.2",
-    "wait-on": "^9.1.0"
+    "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
-    "axios": "^1.20.0",
-    "monaco-editor": "^0.56.0",
-    "ollama": "^0.6.3",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "uuid": "^14.0.2"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "monaco-editor": "^0.45.0",
+    "@monaco-editor/react": "^4.6.0",
+    "lucide-react": "^0.294.0",
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.10",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
   },
   "build": {
-    "appId": "com.bobride.app",
+    "appId": "com.bobr.ide",
     "productName": "BobrIDE",
     "directories": {
       "output": "dist"
     },
     "files": [
-      "electron/**/*",
       "dist/**/*",
-      "node_modules/**/*",
+      "electron/**/*",
       "package.json"
     ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": "nsis",
       "icon": "public/icon.ico"
     },
     "mac": {
-      "target": ["dmg"],
+      "target": "dmg",
       "icon": "public/icon.icns"
     },
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": "AppImage",
       "icon": "public/icon.png"
     }
   }
