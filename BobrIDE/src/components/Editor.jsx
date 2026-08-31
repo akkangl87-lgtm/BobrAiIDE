@@ -50,6 +50,122 @@ function Editor({ currentFile, setCurrentFile, activeChat }) {
           }
         }
       );
+      
+      // Copy on Ctrl+C
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyC,
+        () => {
+          const selection = monacoEditorRef.current.getSelection();
+          if (!selection.isEmpty()) {
+            const selectedText = monacoEditorRef.current.getModel().getValueInRange(selection);
+            navigator.clipboard.writeText(selectedText);
+          }
+        }
+      );
+      
+      // Paste on Ctrl+V
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyV,
+        async () => {
+          try {
+            const text = await navigator.clipboard.readText();
+            const position = monacoEditorRef.current.getPosition();
+            monacoEditorRef.current.executeEdits('paste', [{
+              range: new monaco.Range(position.lineNumber, position.column, position.lineNumber, position.column),
+              text: text
+            }]);
+          } catch (err) {
+            console.error('Paste failed:', err);
+          }
+        }
+      );
+      
+      // Select All on Ctrl+A
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyA,
+        () => {
+          monacoEditorRef.current.selectAll();
+        }
+      );
+      
+      // Find on Ctrl+F
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyF,
+        () => {
+          monacoEditorRef.current.getAction('actions.find').run();
+        }
+      );
+      
+      // Replace on Ctrl+H
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyH,
+        () => {
+          monacoEditorRef.current.getAction('editor.action.replaceAction').run();
+        }
+      );
+      
+      // Go to Line on Ctrl+G
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyG,
+        () => {
+          monacoEditorRef.current.getAction('editor.action.goToLine').run();
+        }
+      );
+      
+      // Undo on Ctrl+Z
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyZ,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'undo');
+        }
+      );
+      
+      // Redo on Ctrl+Y or Ctrl+Shift+Z
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyZ,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'redo');
+        }
+      );
+      
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyY,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'redo');
+        }
+      );
+      
+      // Comment/Uncomment on Ctrl+/
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.Slash,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'editor.action.commentLine');
+        }
+      );
+      
+      // Duplicate Line on Shift+Alt+Down
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.Shift | monaco.KeyMod.Alt | monaco.KeyCode.DownArrow,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'editor.action.copyLinesDownAction');
+        }
+      );
+      
+      // Delete Line on Ctrl+Shift+K
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyK,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'editor.action.deleteLines');
+        }
+      );
+      
+      // Format Document on Shift+Alt+F
+      monacoEditorRef.current.addCommand(
+        monaco.KeyMod.Shift | monaco.KeyMod.Alt | monaco.KeyCode.KeyF,
+        () => {
+          monacoEditorRef.current.trigger('keyboard', 'editor.action.formatDocument');
+        }
+      );
     }
 
     return () => {

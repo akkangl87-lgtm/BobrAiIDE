@@ -17,14 +17,15 @@ function TopBar({
         <button 
           className="icon-button" 
           onClick={() => setSidebarVisible(!sidebarVisible)}
-          title="Toggle Sidebar"
+          title="Toggle Sidebar (Ctrl+B)"
         >
           ☰
         </button>
-        <span className="app-title">Void IDE Local</span>
+        <span className="app-title">🦫 BobrIDE - Local AI Code Editor</span>
       </div>
       
       <div className="top-bar-center">
+        <span className="model-label">Model:</span>
         <select 
           value={selectedModel} 
           onChange={(e) => setSelectedModel(e.target.value)}

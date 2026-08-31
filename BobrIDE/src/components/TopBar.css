@@ -44,8 +44,14 @@
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 14px;
-  min-width: 150px;
+  min-width: 200px;
   cursor: pointer;
+}
+
+.model-label {
+  color: #858585;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .model-selector:hover {

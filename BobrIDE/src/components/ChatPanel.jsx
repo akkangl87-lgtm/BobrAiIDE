@@ -1,12 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './ChatPanel.css';
 
-function ChatPanel({ chat, onUpdateMessages, onUpdateDirective, selectedModel }) {
+function ChatPanel({ chat, onUpdateMessages, onUpdateDirective, selectedModel, availableModels, onModelChange }) {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
   const [showDirectiveEditor, setShowDirectiveEditor] = useState(false);
   const [directiveValue, setDirectiveValue] = useState(chat.directive || '');
+  const [showModelSelector, setShowModelSelector] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -160,10 +161,21 @@ Important guidelines:
       e.preventDefault();
       sendMessage();
     }
+    // Ctrl+C to copy selected text
+    if (e.ctrlKey && e.key === 'c') {
+      const selection = window.getSelection();
+      if (selection.toString()) {
+        navigator.clipboard.writeText(selection.toString());
+      }
+    }
   };
 
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text);
+  const copyToClipboard = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
   };
 
   const formatContent = (content) => {
@@ -205,6 +217,40 @@ Important guidelines:
           >
             ⚙️
           </button>
+        </div>
+        
+        {/* Model Selector */}
+        <div className="model-selector-container">
+          <button 
+            className="model-select-btn"
+            onClick={() => setShowModelSelector(!showModelSelector)}
+            title="Select Model"
+          >
+            🤖 {selectedModel || 'No model'}
+          </button>
+          {showModelSelector && (
+            <div className="model-dropdown">
+              {availableModels.length === 0 ? (
+                <div className="no-models">
+                  <p>No models found</p>
+                  <p className="hint">Make sure Ollama is running and you have pulled some models</p>
+                </div>
+              ) : (
+                availableModels.map(model => (
+                  <button
+                    key={model}
+                    className={`model-option ${selectedModel === model ? 'active' : ''}`}
+                    onClick={() => {
+                      onModelChange(model);
+                      setShowModelSelector(false);
+                    }}
+                  >
+                    {model}
+                  </button>
+                ))
+              )}
+            </div>
+          )}
         </div>
         
         {showDirectiveEditor && (

@@ -129,6 +129,8 @@ function App() {
             onUpdateMessages={updateChatMessages}
             onUpdateDirective={updateChatDirective}
             selectedModel={selectedModel}
+            availableModels={models.map(m => m.name)}
+            onModelChange={setSelectedModel}
           />
         )}
       </div>

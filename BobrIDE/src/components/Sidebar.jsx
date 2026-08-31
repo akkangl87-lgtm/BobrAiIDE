@@ -35,7 +35,7 @@ function Sidebar({
     <div className="sidebar">
       <div className="sidebar-section">
         <div className="section-header">
-          <span className="section-title">Chats</span>
+          <span className="section-title">💬 Chats</span>
           <button 
             className="add-button" 
             onClick={() => onCreateChat()}
@@ -93,7 +93,7 @@ function Sidebar({
                 </>
               )}
               {chat.directive && (
-                <div className="chat-directive-preview">{chat.directive}</div>
+                <div className="chat-directive-preview">⚙️ {chat.directive}</div>
               )}
             </div>
           ))}
@@ -102,7 +102,7 @@ function Sidebar({
 
       <div className="sidebar-section">
         <div className="section-header">
-          <span className="section-title">Explorer</span>
+          <span className="section-title">📁 Explorer</span>
         </div>
         <div className="file-info">
           {currentFile ? (
@@ -113,6 +113,24 @@ function Sidebar({
           ) : (
             <div className="no-file">No file open</div>
           )}
+        </div>
+      </div>
+      
+      <div className="sidebar-section">
+        <div className="section-header">
+          <span className="section-title">⌨️ Hotkeys</span>
+        </div>
+        <div className="hotkeys-list">
+          <div className="hotkey-item"><kbd>Ctrl+S</kbd> Save</div>
+          <div className="hotkey-item"><kbd>Ctrl+C</kbd> Copy</div>
+          <div className="hotkey-item"><kbd>Ctrl+V</kbd> Paste</div>
+          <div className="hotkey-item"><kbd>Ctrl+A</kbd> Select All</div>
+          <div className="hotkey-item"><kbd>Ctrl+F</kbd> Find</div>
+          <div className="hotkey-item"><kbd>Ctrl+H</kbd> Replace</div>
+          <div className="hotkey-item"><kbd>Ctrl+Z</kbd> Undo</div>
+          <div className="hotkey-item"><kbd>Ctrl+Y</kbd> Redo</div>
+          <div className="hotkey-item"><kbd>Ctrl+/</kbd> Comment</div>
+          <div className="hotkey-item"><kbd>Ctrl+G</kbd> Go to Line</div>
         </div>
       </div>
     </div>
